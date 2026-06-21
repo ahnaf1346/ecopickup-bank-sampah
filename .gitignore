@@ -9,3 +9,5 @@ coverage/
 
 # Project exclude paths
 /target/
+
+src/main/resources/db/config.properties
