@@ -1,0 +1,6 @@
+{
+  "name": "EcoPickup — Bank Sampah Logistics System",
+  "description": "Logistics and priority-based scheduling management system for a trash bank pickup service, with a JavaFX desktop layout presentation and full Maven code sources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

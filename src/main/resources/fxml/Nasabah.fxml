@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/23" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.ecopickup.controller.NasabahController"
+      spacing="20.0" style="-fx-background-color: transparent;">
+   
+   <padding>
+      <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+   </padding>
+
+   <!-- LEFT SIDE: FORM MANAJEMEN -->
+   <VBox spacing="15.0" styleClass="stats-card" prefWidth="380.0">
+      <children>
+         <Label text="Formulir Data Nasabah" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" />
+         <Label text="Silakan isi data nasabah secara akurat untuk kalkulasi rute." textFill="#757575" style="-fx-font-size: 11px;" />
+         
+         <GridPane vgap="12.0" hgap="10.0">
+            <columnConstraints>
+               <javafx.scene.layout.ColumnConstraints minWidth="100" />
+               <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+               <Label text="Nama Lengkap:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+               <TextField fx:id="txtNama" promptText="misal: Budi Santoso" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               
+               <Label text="No. HP / WA:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+               <TextField fx:id="txtNoHp" promptText="misal: 0812xxxxxxxx" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               
+               <Label text="Kecamatan/Zona:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+               <ComboBox fx:id="cmbWilayah" promptText="Pilih Wilayah" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               
+               <Label text="Estimasi Sampah:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+               <HBox spacing="5" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                  <children>
+                     <TextField fx:id="txtBerat" promptText="misal: 35.5" prefWidth="120" />
+                     <Label text="kg" />
+                  </children>
+               </HBox>
+               
+               <Label text="Frekuensi Pickup:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+               <HBox spacing="5" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                  <children>
+                     <TextField fx:id="txtFrekuensi" promptText="misal: 4" prefWidth="120" />
+                     <Label text="kali / bln" />
+                  </children>
+               </HBox>
+               
+               <Label text="Alamat Rumah:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+               <TextArea fx:id="txtAlamat" promptText="Alamat lengkap nasabah..." prefHeight="80" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            </children>
+         </GridPane>
+
+         <!-- Buttons Panel -->
+         <HBox spacing="10.0" alignment="CENTER" style="-fx-padding: 10px 0px 0px 0px;">
+            <children>
+               <Button fx:id="btnSave" mnemonicParsing="false" onAction="#handleSave" styleClass="button-primary" text="💾 Simpan" HBox.hgrow="ALWAYS" />
+               <Button fx:id="btnClear" mnemonicParsing="false" onAction="#handleClear" styleClass="button-secondary" text="🧹 Clear" />
+               <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#handleDelete" styleClass="button-danger" text="🗑 Hapus" />
+            </children>
+         </HBox>
+      </children>
+   </VBox>
+
+   <!-- RIGHT SIDE: SEARCH & DATATABLE -->
+   <VBox spacing="15.0" HBox.hgrow="ALWAYS" styleClass="stats-card">
+      <children>
+         <HBox spacing="15.0" alignment="CENTER_LEFT">
+            <children>
+               <Label text="Daftar Nasabah Bank Sampah" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" HBox.hgrow="ALWAYS" />
+               <TextField fx:id="txtSearch" promptText="🔎 Cari nama/hp..." prefWidth="180" onKeyReleased="#handleSearchFilter" />
+               <ComboBox fx:id="cmbFilterWilayah" promptText="Semua Wilayah" prefWidth="140" onAction="#handleSearchFilter" />
+            </children>
+         </HBox>
+
+         <TableView fx:id="tblNasabah" VBox.vgrow="ALWAYS" onMouseClicked="#handleTableClick">
+            <columns>
+               <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+               <TableColumn fx:id="colNama" prefWidth="120.0" text="Nama" />
+               <TableColumn fx:id="colWilayah" prefWidth="90.0" text="Kecamatan" />
+               <TableColumn fx:id="colNoHp" prefWidth="100.0" text="No_HP" />
+               <TableColumn fx:id="colBerat" prefWidth="75.0" text="Estimasi (kg)" />
+               <TableColumn fx:id="colFrekuensi" prefWidth="65.0" text="Freq" />
+               <TableColumn fx:id="colStatus" prefWidth="95.0" text="Status" />
+            </columns>
+         </TableView>
+      </children>
+   </VBox>
+</HBox>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/23" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.ecopickup.controller.LaporanController"
+      spacing="15.0" style="-fx-background-color: transparent;">
+   
+   <padding>
+      <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+   </padding>
+
+   <!-- STATS HIGHLIGHT OVERVIEW -->
+   <GridPane hgap="15.0">
+      <children>
+         <!-- Highlight 1: Total Weight -->
+         <VBox styleClass="stats-card" GridPane.columnIndex="0" GridPane.rowIndex="0" minWidth="280">
+            <children>
+               <Label styleClass="stats-card-title" text="TOTAL BERAT SAMPAH TERANGKUT" />
+               <Label fx:id="lblTotalSampahVal" styleClass="stats-card-value" text="0.0 kg" />
+               <Label text="Akumulasi timbangan hasil selesai" textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+         
+         <!-- Highlight 2: Completed count -->
+         <VBox styleClass="stats-card" GridPane.columnIndex="1" GridPane.rowIndex="0" minWidth="280">
+            <children>
+               <Label styleClass="stats-card-title" text="TOTAL PENJEMPUTAN SELESAI" />
+               <Label fx:id="lblTotalSelesaiVal" styleClass="stats-card-value" text="0 Tugas" />
+               <Label text="Logistik sukses terselesaikan" textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+
+         <!-- Highlight 3: Active Vehicles -->
+         <VBox styleClass="stats-card" GridPane.columnIndex="2" GridPane.rowIndex="0" minWidth="280">
+            <children>
+               <Label styleClass="stats-card-title" text="KONTRIBUSI ARMADA TERBANYAK" />
+               <Label fx:id="lblJuaraArmadaVal" styleClass="stats-card-value" text="-" />
+               <Label text="Armada paling produktif" textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+      </children>
+   </GridPane>
+
+   <!-- FILTER TOOLBAR -->
+   <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="stats-card">
+      <children>
+         <Label text="Filter Riwayat:" style="-fx-font-weight: bold; -fx-text-fill: #1B5E20;" />
+         
+         <ComboBox fx:id="cmbFilterWaktu" promptText="Waktu Selesai" prefWidth="130" onAction="#handleFilterApply" />
+         <ComboBox fx:id="cmbFilterZona" promptText="Wilayah" prefWidth="140" onAction="#handleFilterApply" />
+         <ComboBox fx:id="cmbFilterPlat" promptText="Plat Kendaraan" prefWidth="140" onAction="#handleFilterApply" />
+         
+         <HBox HBox.hgrow="ALWAYS" />
+         <Button mnemonicParsing="false" onAction="#handleClearFilters" styleClass="button-secondary" text="🔄 Reset Filters" />
+      </children>
+   </HBox>
+
+   <!-- DATATABLE RIWAYAT -->
+   <VBox styleClass="stats-card" VBox.vgrow="ALWAYS">
+      <children>
+         <TableView fx:id="tblHistory" VBox.vgrow="ALWAYS">
+            <columns>
+               <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+               <TableColumn fx:id="colNasabah" prefWidth="130.0" text="Nama Nasabah" />
+               <TableColumn fx:id="colKecamatan" prefWidth="100.0" text="Kecamatan" />
+               <TableColumn fx:id="colArmada" prefWidth="105.0" text="Armada" />
+               <TableColumn fx:id="colBerat" prefWidth="110.0" text="Timbangan Aktual" />
+               <TableColumn fx:id="colWaktuMulai" prefWidth="140.0" text="Waktu Dispatch" />
+               <TableColumn fx:id="colWaktuSelesai" prefWidth="140.0" text="Waktu Selesai" />
+            </columns>
+         </TableView>
+      </children>
+   </VBox>
+</VBox>

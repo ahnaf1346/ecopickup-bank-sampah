@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/23" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.ecopickup.controller.DashboardController"
+      spacing="20.0" style="-fx-background-color: transparent;">
+   
+   <padding>
+      <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+   </padding>
+
+   <!-- 1. STATS CARDS -->
+   <GridPane hgap="15.0" vgap="15.0">
+      <children>
+         <!-- Card 1: Requests -->
+         <VBox styleClass="stats-card" GridPane.columnIndex="0" GridPane.rowIndex="0" minWidth="200.0">
+            <children>
+               <Label styleClass="stats-card-title" text="REQUEST PICKUP HARI INI" />
+               <Label fx:id="lblTotalRequest" styleClass="stats-card-value" text="8" />
+               <Label text="Nasabah menunggu antrian" textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+         
+         <!-- Card 2: Vehicles -->
+         <VBox styleClass="stats-card" GridPane.columnIndex="1" GridPane.rowIndex="0" minWidth="200.0">
+            <children>
+               <Label styleClass="stats-card-title" text="KENDARAAN AKTIF" />
+               <Label fx:id="lblVehiclesActive" styleClass="stats-card-value" text="3 / 5" />
+               <Label text="Unit bertugas dIlapangan" textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+         
+         <!-- Card 3: Served Zones -->
+         <VBox styleClass="stats-card" GridPane.columnIndex="2" GridPane.rowIndex="0" minWidth="200.0">
+            <children>
+               <Label styleClass="stats-card-title" text="WILAYAH TERLAYANI" />
+               <Label fx:id="lblZonesCount" styleClass="stats-card-value" text="5 Wilayah" />
+               <Label text="Cakupan logistik aktif" textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+         
+         <!-- Card 4: Avg Waiting time -->
+         <VBox styleClass="stats-card" GridPane.columnIndex="3" GridPane.rowIndex="0" minWidth="200.0">
+            <children>
+               <Label styleClass="stats-card-title" text="RATA-RATA WAKTU TUNGGU" />
+               <Label fx:id="lblAvgWait" styleClass="stats-card-value" text="18.5 Jam" />
+               <Label text="Sejak request nasabah masuk" textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+      </children>
+   </GridPane>
+
+   <!-- 2. MAP VISUALIZATION AND PRIORITY QUEUE SPLIT -->
+   <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+      <children>
+         <!-- MAP CANVAS -->
+         <VBox spacing="10.0" HBox.hgrow="NEVER" styleClass="stats-card" prefWidth="380.0">
+            <children>
+               <Label text="🗺 Peta Urgensi Wilayah (Geofencing Grid)" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" />
+               <Label text="Zona Merah = Prioritas Tinggi | Oranye = Sedang | Hijau = Rendah" textFill="#757575" style="-fx-font-size: 11px;" />
+               <VBox styleClass="canvas-container" alignment="CENTER" minHeight="240.0" minWidth="340.0">
+                  <children>
+                     <Canvas fx:id="mapCanvas" height="240.0" width="340.0" />
+                  </children>
+               </VBox>
+            </children>
+         </VBox>
+
+         <!-- PRIORITY QUEUE SUMMARY TABLE -->
+         <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="stats-card">
+            <children>
+               <HBox alignment="CENTER_LEFT" spacing="10">
+                  <children>
+                     <Label text="📋 Antrian Utama Prioritas (Priority Queue)" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" HBox.hgrow="ALWAYS" />
+                  </children>
+               </HBox>
+               
+               <TableView fx:id="tblPriorityQueue" VBox.vgrow="ALWAYS">
+                  <columns>
+                     <TableColumn fx:id="colNo" prefWidth="45.0" text="Rank" />
+                     <TableColumn fx:id="colNama" prefWidth="120.0" text="Nasabah" />
+                     <TableColumn fx:id="colWilayah" prefWidth="100.0" text="Wilayah" />
+                     <TableColumn fx:id="colBerat" prefWidth="74.0" text="Berat (kg)" />
+                     <TableColumn fx:id="colScore" prefWidth="85.0" text="Priority Score" />
+                  </columns>
+               </TableView>
+            </children>
+         </VBox>
+      </children>
+   </HBox>
+</VBox>

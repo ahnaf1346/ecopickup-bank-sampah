@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/23" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.ecopickup.controller.KendaraanController"
+      spacing="20.0" style="-fx-background-color: transparent;">
+   
+   <padding>
+      <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+   </padding>
+
+   <!-- LEFT SIDE: FORM VEHICLE -->
+   <VBox spacing="15.0" styleClass="stats-card" prefWidth="380.0">
+      <children>
+         <Label text="Formulir Manajemen Armada" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" />
+         <Label text="Atur detail armada pengangkut sampah nasabah." textFill="#757575" style="-fx-font-size: 11px;" />
+         
+         <GridPane vgap="12.0" hgap="10.0">
+            <columnConstraints>
+               <javafx.scene.layout.ColumnConstraints minWidth="120" />
+               <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+               <Label text="Nomor Plat:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+               <TextField fx:id="txtPlat" promptText="misal: B 1234 ABC" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               
+               <Label text="Kapasitas Angkut:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+               <HBox spacing="5" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <children>
+                     <TextField fx:id="txtKapasitas" promptText="misal: 250.0" prefWidth="120" />
+                     <Label text="kg" />
+                  </children>
+               </HBox>
+               
+               <Label text="Zona Operasi:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+               <ComboBox fx:id="cmbZona" promptText="Pilih Hub Wilayah" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               
+               <Label text="Status Armada:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+               <ComboBox fx:id="cmbStatus" promptText="Atur Status" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </children>
+         </GridPane>
+
+         <!-- Buttons Panel -->
+         <HBox spacing="10.0" alignment="CENTER" style="-fx-padding: 10px 0px 0px 0px;">
+            <children>
+               <Button fx:id="btnSave" mnemonicParsing="false" onAction="#handleSave" styleClass="button-primary" text="💾 Simpan" HBox.hgrow="ALWAYS" />
+               <Button fx:id="btnClear" mnemonicParsing="false" onAction="#handleClear" styleClass="button-secondary" text="🧹 Clear" />
+               <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#handleDelete" styleClass="button-danger" text="🗑 Hapus" />
+            </children>
+         </HBox>
+      </children>
+   </VBox>
+
+   <!-- RIGHT SIDE: VEHICLES TABLE -->
+   <VBox spacing="15.0" HBox.hgrow="ALWAYS" styleClass="stats-card">
+      <children>
+         <HBox spacing="15.0" alignment="CENTER_LEFT">
+            <children>
+               <Label text="Armada Penjemput Terdaftar" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" HBox.hgrow="ALWAYS" />
+            </children>
+         </HBox>
+
+         <TableView fx:id="tblKendaraan" VBox.vgrow="ALWAYS" onMouseClicked="#handleTableClick">
+            <columns>
+               <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+               <TableColumn fx:id="colPlat" prefWidth="150.0" text="Plat Nomor" />
+               <TableColumn fx:id="colKapasitas" prefWidth="140.0" text="Kapasitas (kg)" />
+               <TableColumn fx:id="colZona" prefWidth="150.0" text="Zona Aktif" />
+               <TableColumn fx:id="colStatus" prefWidth="150.0" text="Status" />
+            </columns>
+         </TableView>
+      </children>
+   </VBox>
+</HBox>

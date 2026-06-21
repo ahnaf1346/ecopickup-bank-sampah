@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ecopickup.controller.MainLayoutController"
+            prefHeight="720.0" prefWidth="1100.0" 
+            stylesheets="@../css/main.css">
+   
+   <!-- SIDEBAR LEFT -->
+   <left>
+      <VBox prefWidth="240.0" styleClass="sidebar" spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <!-- System Title -->
+            <Label styleClass="sidebar-title" text="♻ EcoPickup" />
+            <Label text="Bank Sampah Logistics" textFill="#A5D6A7" style="-fx-font-size: 11px; -fx-padding: -15px 0 15px 10px;" />
+            
+            <VBox spacing="5.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Button fx:id="btnDashboard" mnemonicParsing="false" onAction="#handleNavDashboard" prefWidth="220.0" styleClass="sidebar-nav-item, sidebar-nav-item-active" text="🏠  Dashboard" />
+                  <Button fx:id="btnAntrian" mnemonicParsing="false" onAction="#handleNavAntrian" prefWidth="220.0" styleClass="sidebar-nav-item" text="📋  Antrian Pickup" />
+                  <Button fx:id="btnNasabah" mnemonicParsing="false" onAction="#handleNavNasabah" prefWidth="220.0" styleClass="sidebar-nav-item" text="👥  Data Nasabah" />
+                  <Button fx:id="btnKendaraan" mnemonicParsing="false" onAction="#handleNavKendaraan" prefWidth="220.0" styleClass="sidebar-nav-item" text="🚛  Manajemen Armada" />
+                  <Button fx:id="btnJadwal" mnemonicParsing="false" onAction="#handleNavJadwal" prefWidth="220.0" styleClass="sidebar-nav-item" text="📅  Jadwal &amp; Dispatch" />
+                  <Button fx:id="btnLaporan" mnemonicParsing="false" onAction="#handleNavLaporan" prefWidth="220.0" styleClass="sidebar-nav-item" text="📊  Laporan &amp; Riwayat" />
+               </children>
+            </VBox>
+            
+            <!-- Bottom user branding -->
+            <VBox style="-fx-border-color: rgba(255,255,255,0.1); -fx-border-width: 1px 0 0 0; -fx-padding: 10px 0 0 0;" spacing="5">
+                <Label text="User: Administrator" textFill="WHITE" style="-fx-font-size: 11px;" />
+                <Label text="System Status: Connected" textFill="#81C784" style="-fx-font-size: 10px;" />
+            </VBox>
+         </children>
+      </VBox>
+   </left>
+   
+   <!-- MAIN RIGHT WORKSPACE CONTAINER -->
+   <center>
+      <BorderPane fx:id="contentArea" styleClass="content-container">
+         <!-- Active view will be loaded here dynamically -->
+         <top>
+            <HBox styleClass="header-bar" spacing="20.0" alignment="CENTER_LEFT">
+               <children>
+                  <VBox HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblHeaderTitle" styleClass="header-title" text="Statistik Dashboard" />
+                        <Label fx:id="lblHeaderSubtitle" styleClass="header-date" text="Logistics Control Panel | Today" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </top>
+      </BorderPane>
+   </center>
+</BorderPane>

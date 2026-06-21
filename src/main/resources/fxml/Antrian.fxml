@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/23" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.ecopickup.controller.AntrianController"
+      spacing="15.0" style="-fx-background-color: transparent;">
+   
+   <padding>
+      <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+   </padding>
+
+   <!-- Header action row -->
+   <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="stats-card">
+      <children>
+         <VBox HBox.hgrow="ALWAYS">
+            <children>
+               <Label text="Urutan Pengangkutan Berdasarkan Bobot Prioritas" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" />
+               <Label text="Sistem menghitung prioritas berdasarkan formula: 50% Kapasitas (Kg) + 30% Tingkat Urgensi Wilayah + 20% Durasi Antrian" textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+         <Button mnemonicParsing="false" onAction="#handleRefresh" styleClass="button-secondary" text="🔄 Refresh Antrian" />
+         <Button mnemonicParsing="false" onAction="#handleAutoDispatchTop" styleClass="button-primary" text="⚡ Dispatch Prioritas Teratas" />
+      </children>
+   </HBox>
+
+   <!-- Main Table layout -->
+   <VBox styleClass="stats-card" VBox.vgrow="ALWAYS">
+      <children>
+         <TableView fx:id="tblAntrian" VBox.vgrow="ALWAYS">
+            <columns>
+               <TableColumn fx:id="colRank" prefWidth="50.0" text="Rank" />
+               <TableColumn fx:id="colNama" prefWidth="150.0" text="Nama Nasabah" />
+               <TableColumn fx:id="colAlamat" prefWidth="220.0" text="Alamat" />
+               <TableColumn fx:id="colWilayah" prefWidth="120.0" text="Kecamatan" />
+               <TableColumn fx:id="colBerat" prefWidth="90.0" text="Estimasi (kg)" />
+               <TableColumn fx:id="colNoHp" prefWidth="110.0" text="No. HP" />
+               <TableColumn fx:id="colScore" prefWidth="110.0" text="Priority Score" />
+            </columns>
+         </TableView>
+      </children>
+   </VBox>
+</VBox>

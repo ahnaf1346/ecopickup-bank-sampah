@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/23" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.ecopickup.controller.JadwalController"
+      spacing="15.0" style="-fx-background-color: transparent;">
+   
+   <padding>
+      <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+   </padding>
+
+   <!-- TOP AUTO SCHEDULE PANEL -->
+   <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="stats-card">
+      <children>
+         <VBox HBox.hgrow="ALWAYS">
+            <children>
+               <Label text="Logika Auto-Scheduling Otomatis (Priority Matching)" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" />
+               <Label text="Klik tombol di samping untuk memicu algoritma penyelarasan armada berbasis antrean prioritas tertinggi secara real-time." textFill="#757575" style="-fx-font-size: 11px;" />
+            </children>
+         </VBox>
+         <Button mnemonicParsing="false" onAction="#handleAutoSchedule" styleClass="button-primary" text="⚡ Auto Schedule (Match Priority)" />
+      </children>
+   </HBox>
+
+   <!-- BOTTOM PANELSplit: Manual Override / Active Schedules -->
+   <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+      <children>
+         
+         <!-- LEFT: TABLES ACTIVE JADWAL -->
+         <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="stats-card">
+            <children>
+               <Label text="Jadwal Pengangkutan Aktif &amp; Berjalan" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" />
+               
+               <TableView fx:id="tblJadwal" VBox.vgrow="ALWAYS" onMouseClicked="#handleTableClick">
+                  <columns>
+                     <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+                     <TableColumn fx:id="colNasabah" prefWidth="120.0" text="Nasabah" />
+                     <TableColumn fx:id="colKecamatan" prefWidth="95.0" text="Kecamatan" />
+                     <TableColumn fx:id="colArmada" prefWidth="105.0" text="Armada" />
+                     <TableColumn fx:id="colScore" prefWidth="85.0" text="Priority Score" />
+                     <TableColumn fx:id="colStatus" prefWidth="95.0" text="Status" />
+                  </columns>
+               </TableView>
+
+               <!-- Work Actions -->
+               <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                  <children>
+                     <Button mnemonicParsing="false" onAction="#handleDispatch" styleClass="button-primary" text="🚀 Dispatch Armada" />
+                     <Button mnemonicParsing="false" onAction="#handleComplete" style="-fx-background-color: #2E7D32;" styleClass="button-primary" text="✓ Selesaikan Pickup" />
+                  </children>
+               </HBox>
+            </children>
+         </VBox>
+
+         <!-- RIGHT: MANUAL OVERRIDE TOOLBOX -->
+         <VBox spacing="15.0" prefWidth="350.0" styleClass="stats-card">
+            <children>
+               <Label text="Manual Override Controls" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;" />
+               <Label text="Ubah manual penugasan kendaraan untuk jadwal terpilih jika ada urgensi tak terduga." textFill="#757575" style="-fx-font-size: 11px;" />
+
+               <GridPane vgap="12.0" hgap="10.0">
+                  <columnConstraints>
+                     <javafx.scene.layout.ColumnConstraints minWidth="100" />
+                     <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" />
+                  </columnConstraints>
+                  <children>
+                     <Label text="Jadwal Ref ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                     <TextField fx:id="txtOverrideId" editable="false" promptText="Pilih jadwal di kiri" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                     
+                     <Label text="Nasabah Target:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                     <TextField fx:id="txtOverrideNasabah" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     
+                     <Label text="Kendaraan Baru:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                     <ComboBox fx:id="cmbOverrideKendaraan" promptText="Pilih Armada..." prefWidth="240" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  </children>
+               </GridPane>
+
+               <Button mnemonicParsing="false" onAction="#handleOverrideSave" prefWidth="320" styleClass="button-primary" text="💾 Simpan Manual Override" />
+               <Button mnemonicParsing="false" onAction="#handleDeleteJadwal" prefWidth="320" styleClass="button-danger" text="🗑 Batalkan Jadwal" />
+            </children>
+         </VBox>
+
+      </children>
+   </HBox>
+</VBox>
